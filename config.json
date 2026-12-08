@@ -1,8 +1,61 @@
-
 {
-	"fps_limit" : 0,
-	"fullscreen" : false,
-	"vsync" : false,
-	"window_height" : 540,
-	"window_width" : 940
+    "window": {
+        "title": "NEON HOP — boil2d demo",
+        "width": 960,
+        "height": 540,
+        "fullscreen": false,
+        "vsync": true,
+        "fps_limit": 60,
+        "resizable": false
+    },
+
+    "engine": {
+        "fixed_fps": 60,
+        "max_frame_time": 0.25,
+        "asset_base": "resource/",
+        "pause_on_focus_loss": true
+    },
+
+    "debug": {
+        "show_fps": false,
+        "verbose": false,
+        "log_file": ""
+    },
+
+    "audio": {
+        "master": 100,
+        "music": 70,
+        "sfx": 90,
+        "mute": false
+    },
+
+    "input": {
+        "actions": {
+            "left":     { "keys": ["A", "Left"],  "gamepad": [14], "virtual": "stick_left" },
+            "right":    { "keys": ["D", "Right"], "gamepad": [15], "virtual": "stick_right" },
+            "up":       { "keys": ["W", "Up"],    "gamepad": [12], "virtual": "stick_up" },
+            "down":     { "keys": ["S", "Down"],  "gamepad": [13], "virtual": "stick_down" },
+            "jump":     { "keys": ["Space", "W", "Up"], "gamepad": [0], "virtual": "A" },
+            "fire":     { "keys": ["J", "X"],     "gamepad": [2],  "virtual": "B" },
+            "confirm":  { "keys": ["Return", "Space"], "gamepad": [0], "virtual": "A" },
+            "cancel":   { "keys": ["Escape", "BackSpace"], "gamepad": [1], "virtual": "B" },
+            "pause":    { "keys": ["Escape", "P"], "gamepad": [9] }
+        },
+
+        "virtual_pad": {
+            "enabled": true,
+            "mouse_emulation": true,
+            "font": "fonts/minecraftia_8.ttf",
+            "stick": { "radius": 88, "dead_zone": 0.18 },
+            "buttons": [
+                { "action": "jump", "label": "A", "id": "A", "x": 0.88, "y": 0.78, "radius": 48 },
+                { "action": "fire", "label": "B", "id": "B", "x": 0.76, "y": 0.87, "radius": 42 }
+            ]
+        }
+    },
+
+    "game": {
+        "ui_font": "fonts/LeagueGothic-Regular.otf",
+        "level": "levels/level1.json"
+    }
 }
