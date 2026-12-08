@@ -1,6 +1,27 @@
+# boil2d build artifacts
+build/
+bin/
 *.o
 *.swp
-game
+
+# vendored third-party sources (fetched by build.sh / docs/ANDROID.md)
+deps/
+
+# legacy
 old/
 stateman*
-jsoncpp/
+
+# python
+__pycache__/
+
+# android / gradle
+android/.gradle/
+android/local.properties
+android/app/build/
+android/app/.externalNativeBuild/
+android/app/src/main/obj/
+android/build/
+*.iml
+
+# logs
+*.log
