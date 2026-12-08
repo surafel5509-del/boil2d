@@ -1,0 +1,70 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.boil2d.neonhop'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.boil2d.neonhop"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        ndk {
+            // armeabi-v7a, arm64-v8a for devices; x86_64 for the emulator.
+            abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86_64'
+        }
+
+        externalNativeBuild {
+            ndkBuild {
+                cppFlags '-std=c++17 -frtti -fexceptions'
+                arguments '-j4'
+            }
+        }
+    }
+
+    externalNativeBuild {
+        ndkBuild {
+            path 'src/main/jni/Android.mk'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    sourceSets {
+        main {
+            // Assets are synced from the repo (see syncAssets below) so the
+            // game loads the exact same "resource/..." + "config.json" paths
+            // as on desktop.
+            assets.srcDirs = ['src/main/assets']
+        }
+    }
+}
+
+// ---------------------------------------------------------- asset sync
+// Copies config.json + resource/ into the APK assets tree before each build.
+tasks.register('syncAssets', Copy) {
+    from('../../config.json') {
+        into '.'
+    }
+    from('../../resource') {
+        into 'resource'
+    }
+    into layout.buildDirectory.dir('generated/assets/main')
+}
+
+tasks.named('preBuild') {
+    dependsOn 'syncAssets'
+}
+
+android.sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/assets/main')
+
+dependencies {
+}

@@ -1,0 +1,4 @@
+// Top-level build file for the boil2d Android project.
+plugins {
+    id 'com.android.application' version '8.1.4' apply false
+}
