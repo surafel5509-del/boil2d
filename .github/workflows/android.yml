@@ -108,7 +108,23 @@ jobs:
 
       - name: Assemble debug APK
         working-directory: android
-        run: gradle assembleDebug --stacktrace
+        run: |
+          set -o pipefail
+          gradle assembleDebug --stacktrace 2>&1 | tee gradle-out.txt
+
+      - name: Report build errors as annotations
+        if: failure()
+        working-directory: android
+        run: |
+          report() { local m="${1//'%'/'%25'}"; m="${m//$'\r'/}"; echo "::error::${m:0:380}"; }
+          report "gradle assembleDebug failed — error excerpt follows"
+          if [ -f gradle-out.txt ]; then
+            grep -E 'error:|FAILED|What went wrong|Caused by:|Execution failed|ld: |AAPT|aapt2|ninja:|make: \*\*\*' gradle-out.txt | tail -n 7 | while IFS= read -r line; do report "$line"; done
+            report "--- last lines ---"
+            tail -n 4 gradle-out.txt | while IFS= read -r line; do report "$line"; done
+          else
+            report "gradle-out.txt missing"
+          fi
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v7
