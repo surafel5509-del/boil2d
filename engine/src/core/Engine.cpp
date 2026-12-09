@@ -1,6 +1,7 @@
 #include <boil2d/core/Engine.hpp>
 #include <boil2d/core/Logger.hpp>
 #include <boil2d/core/Time.hpp>
+#include <boil2d/platform/Platform.hpp>
 
 #include <SFML/Window/Event.hpp>
 
@@ -74,6 +75,9 @@ Engine::Engine(const Options& options)
                  std::to_string(m_window.getSize().x) + "x" +
                  std::to_string(m_window.getSize().y) + ", fixed " +
                  std::to_string(fixedFps) + " Hz)");
+
+    // Mobile: don't let the screen sleep mid-game (no-op on desktop).
+    platform::keepScreenOn(true);
 }
 
 Engine::~Engine() = default;

@@ -54,6 +54,40 @@ void vibrate(int milliseconds)
 #endif
 }
 
+void keepScreenOn(bool enabled)
+{
+#if defined(SFML_SYSTEM_ANDROID)
+    // activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    // FLAG_KEEP_SCREEN_ON = 0x00000080
+    ANativeActivity* activity = sf::getNativeActivity();
+    if (!activity || !activity->vm || !activity->clazz) return;
+
+    JavaVM* vm = activity->vm;
+    JNIEnv* env = nullptr;
+    JavaVMAttachArgs attachArgs;
+    attachArgs.version = JNI_VERSION_1_6;
+    attachArgs.name = "boil2d-keepscreen";
+    attachArgs.group = nullptr;
+    if (vm->AttachCurrentThread(&env, &attachArgs) == JNI_ERR) return;
+
+    jclass activityClass = env->GetObjectClass(activity->clazz);
+    jmethodID getWindow = env->GetMethodID(activityClass, "getWindow", "()Landroid/view/Window;");
+    jobject window = env->CallObjectMethod(activity->clazz, getWindow);
+
+    jclass windowClass = env->FindClass("android/view/Window");
+    jmethodID addFlags = env->GetMethodID(windowClass, "addFlags", "(I)V");
+    jmethodID clearFlags = env->GetMethodID(windowClass, "clearFlags", "(I)V");
+    if (enabled)
+        env->CallVoidMethod(window, addFlags, static_cast<jint>(0x00000080));
+    else
+        env->CallVoidMethod(window, clearFlags, static_cast<jint>(0x00000080));
+
+    vm->DetachCurrentThread();
+#else
+    (void)enabled;
+#endif
+}
+
 std::string externalStoragePath()
 {
 #if defined(SFML_SYSTEM_ANDROID)

@@ -108,7 +108,8 @@ Release build (`assembleRelease`) requires your own signing config — add a
 - `GestureDetector` provides tap/swipe/pinch for menus; all UI widgets accept
   touch through the same pointer events as the mouse.
 - The activity runs fullscreen landscape (`sensorLandscape`) and keeps the
-  screen on (see `res/values/styles.xml`).
+  screen on (`platform::keepScreenOn()`, applied by the engine at startup via
+  `FLAG_KEEP_SCREEN_ON`; the fullscreen theme lives in `res/values/styles.xml`).
 - `boil2d::platform::vibrate(ms)` triggers the device vibrator (permission is
   declared in the manifest).
 

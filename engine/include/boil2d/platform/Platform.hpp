@@ -18,6 +18,9 @@ bool isAndroid();
 /// Vibrate the device for `milliseconds` (no-op on desktop).
 void vibrate(int milliseconds);
 
+/// Keep the screen on while the app is foregrounded (no-op on desktop).
+void keepScreenOn(bool enabled);
+
 /// App-private external storage path ("" on desktop).
 std::string externalStoragePath();
 
