@@ -4,6 +4,10 @@ The `android/` directory is a complete Gradle + NDK project that builds the
 same engine, game code and assets as desktop into a native APK using SFML's
 `NativeActivity` bootstrap.
 
+**CI:** the repo ships a GitHub Actions workflow
+([`.github/workflows/android.yml`](../.github/workflows/android.yml)) that
+builds the APK on every push/PR — see [section 8](#8-ci-github-actions).
+
 ```
 android/
 ├── build.gradle / settings.gradle / gradle.properties
@@ -125,3 +129,31 @@ Release build (`assembleRelease`) requires your own signing config — add a
 | Black screen, no assets | check the `syncAssets` output under `app/build/generated/assets/main/` |
 | Linker errors about `sfml-*-d` | you built release SFML but link debug names (or vice versa) — see the note in step 2 |
 | ARMv7 native libs missing on old devices | add `armeabi-v7a` to `ndk.abiFilters` and rebuild SFML for that ABI |
+
+## 8. CI (GitHub Actions)
+
+`.github/workflows/android.yml` builds the APK automatically:
+
+| Job | What it does |
+|---|---|
+| `engine-tests` | runs the headless engine-core test suite (`./build.sh test`) |
+| `build-apk` | installs the pinned NDK + SDK, builds **SFML for Android** (armeabi-v7a / arm64-v8a / x86_64, cached between runs), fetches Box2D, and runs `gradle assembleDebug` in `android/` |
+
+The workflow triggers on pushes to `master`, `main`, `arena/**`, on pull
+requests, and manually (`workflow_dispatch`). The finished APK is uploaded as
+the **`neon-hop-debug-apk`** artifact on every run (30-day retention) —
+download it from the run's *Artifacts* section and install with
+`adb install app-debug.apk`.
+
+Notes:
+
+- The NDK version is pinned once in `android/app/build.gradle`
+  (`ndkVersion "26.1.10909125"`) and mirrored in the workflow — change both
+  together.
+- The SFML Android SDK install tree
+  (`$NDK/sources/third_party/sfml`) is cached with key
+  `sfml-<version>-ndk-<version>-abi-v1`; bump the `-v1` suffix if you change
+  build flags.
+- To ship a signed release APK, add a `signingConfigs` block to
+  `android/app/build.gradle`, run `gradle assembleRelease`, and store the
+  keystore + passwords as encrypted repository secrets.

@@ -1,5 +1,7 @@
 # boil2d — a professional 2D game engine for desktop & Android
 
+[![Android APK](https://github.com/surafel5509-del/boil2d/actions/workflows/android.yml/badge.svg)](https://github.com/surafel5509-del/boil2d/actions/workflows/android.yml)
+
 **boil2d** started as a C++ boilerplate for building custom 2D game engines. It is
 now a complete, batteries-included 2D game engine built on **SFML 2.6** and
 **Box2D 2.4**, shipping with a polished demo game (**NEON HOP**) and a ready-made
@@ -228,6 +230,14 @@ cd android && gradle assembleDebug
 
 Full instructions (NDK, SFML build, ABIs, debugging, asset pipeline):
 **[docs/ANDROID.md](docs/ANDROID.md)**
+
+### Continuous integration
+
+Every push/PR builds the APK on **GitHub Actions**
+([`.github/workflows/android.yml`](.github/workflows/android.yml)): it builds
+SFML for Android (3 ABIs, cached), assembles the APK with Gradle, and uploads
+it as the `neon-hop-debug-apk` artifact — plus a fast engine-core test job.
+The same workflow can be triggered manually from the Actions tab.
 
 ---
 

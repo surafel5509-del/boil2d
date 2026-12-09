@@ -5,6 +5,8 @@ plugins {
 android {
     namespace 'com.boil2d.neonhop'
     compileSdk 34
+    // Pinned NDK — CI (GitHub Actions) installs exactly this version.
+    ndkVersion "26.1.10909125"
 
     defaultConfig {
         applicationId "com.boil2d.neonhop"
