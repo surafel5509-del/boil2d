@@ -74,6 +74,7 @@ build_deps_objects() {
 do_test() {
     fetch_deps
     build_deps_objects
+    mkdir -p "$BUILD_DIR/obj"
     local INC="$INCLUDES -Ideps/sfml/include -Ideps/box2d/include"
     local CORE_SRC="
         engine/src/core/Config.cpp engine/src/core/File.cpp
